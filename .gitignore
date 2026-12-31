@@ -1,0 +1,48 @@
+# LaTeX auxiliary files (regenerated on every compile)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.ist
+*.xdy
+*.dvi
+*.ps
+*.eps-converted-to.pdf
+
+# Build directories
+build/
+out/
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Note: the compiled PDFs are intentionally tracked in this repo,
+# so *.pdf is NOT ignored here.
+
