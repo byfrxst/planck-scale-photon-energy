@@ -1,0 +1,577 @@
+% Énergie d'un photon à l'échelle de Planck et principe d'incertitude
+% généralisé : vers une longueur minimale mesurable en gravité quantique
+% (version française)
+%
+% Auteur : Mathis Nguyen
+% Date : 22 décembre 2026
+%
+% Note indépendante de physique théorique (non relue par les pairs) sur
+% l'énergie d'un photon à la longueur d'onde de Planck, le principe
+% d'incertitude généralisé, et ce qu'impliquerait une longueur minimale
+% mesurable.
+% Ce fichier est la traduction française de planck_scale_photon_energy_en.tex ;
+% équations, chiffres, citations et références sont identiques, seuls le
+% texte (et babel) changent. Les commentaires sont donc en français dans ce
+% fichier.
+%
+% Compiler avec pdfLaTeX (défaut sur Overleaf ; compiler deux fois pour que
+% les références croisées et les citations se stabilisent).
+%
+% Licence : Creative Commons Attribution 4.0 International (CC BY 4.0).
+% Voir le fichier LICENSE dans ce dépôt.
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+
+% Configuration pdfLaTeX (Overleaf) : entrée UTF-8, encodage de sortie T1
+% pour que les caractères accentués soient correctement césurés, Latin
+% Modern, et babel pour la césure et les espaces de ponctuation en français.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+% Maths, tableaux, listes et l'unique figure. pgfplots trace les courbes
+% du GUP de la figure 1 ; fillbetween sert à ombrer la région interdite
+% sous la courbe beta_0 = 1.
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+% Colonnes de paragraphes alignées à gauche pour les grands tableaux de
+% comparaison et de bornes : L a une largeur fixe, Y s'étire pour remplir
+% le reste de la largeur du texte.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Énergie d'un photon à l'échelle de Planck et principe d'incertitude généralisé :}\\[0.35em]
+\large Vers une longueur minimale mesurable en gravité quantique}
+\author{Mathis Nguyen Mory\\[0.25em]\small Note de physique théorique}
+\date{22 décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Sonder l'espace-temps jusqu'à la longueur de Planck $l_{P}=\sqrt{\hbar G/c^{3}}$ exige un rayonnement de longueur d'onde tout aussi courte et d'énergie extrême. Un photon unique de longueur d'onde $\lambda=l_{P}$ transporte une énergie $E=2\pi E_{P}\approx 1.229\times 10^{10}\,\mathrm{J}$, dont la masse équivalente correspond à un rayon de Schwarzschild heuristique plus grand que sa propre longueur d'onde. Si l'invariance de Lorentz empêche un photon isolé de s'effondrer en trou noir, localiser une telle énergie dans un référentiel du centre de masse déclenche une rétroaction gravitationnelle. En combinant le principe d'incertitude de Heisenberg avec la relativité générale, on obtient le principe d'incertitude généralisé (GUP), qui prédit une longueur minimale mesurable non nulle $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$ (qui se réduit à $\Delta x_{\min}\sim l_{P}$ sous la condition $\beta_{0}\sim\mathcal{O}(1)$). Cette note passe en revue l'énergétique exacte d'un photon à l'échelle de Planck, lève l'ambiguïté liée à la dépendance au référentiel, dérive le GUP à partir de l'expérience de pensée du microscope de Heisenberg d'Adler--Santiago, examine ses implications physiques en théorie des cordes et en gravitation quantique à boucles, et recense les bornes expérimentales quantitatives sur $\beta_{0}$.
+\end{abstract}
+
+% Introduction : pourquoi une résolution spatiale arbitrairement fine
+% cesse de fonctionner dès qu'on inclut la gravitation, et où intervient
+% la longueur de Planck.
+\section{Introduction}
+En relativité restreinte comme en mécanique quantique non relativiste, l'espace-temps est modélisé comme une variété lisse et continue, que l'on peut résoudre à des distances arbitrairement petites $\Delta x\to 0$ à condition de disposer d'une sonde présentant une incertitude en impulsion suffisamment grande, $\Delta p\ge \hbar/(2\Delta x)$. Cependant, dès que l'on inclut la gravitation, l'énergie et l'impulsion courbent l'espace-temps lui-même. Selon la relativité générale, concentrer une énergie $E$ suffisamment grande dans une région plus petite que son rayon de Schwarzschild $r_{s}=2GE/c^{4}$ entraîne la formation d'un horizon des événements, qui protège l'intérieur de toute observation extérieure.
+
+L'échelle de transition où mécanique quantique et relativité générale deviennent également dominantes est fixée par la longueur de Planck :
+\begin{equation}
+l_{P}=\sqrt{\frac{\hbar G}{c^{3}}}\approx 1.616\,255(18)\times 10^{-35}\,\mathrm{m}.
+\end{equation}
+Comprendre le comportement d'un photon de longueur d'onde $\lambda=l_{P}$ fournit un point de départ concret pour dériver la manière dont l'incertitude quantique et l'effondrement gravitationnel conspirent pour imposer une limite fondamentale à la résolution spatiale.
+
+% Le résultat principal : E = 2*pi*E_P. Le 2*pi n'est pas un facteur
+% d'ajustement, il vient de l'utilisation de la longueur d'onde ordinaire
+% lambda = l_P plutôt que de la longueur d'onde réduite. Le tableau 1 garde
+% les deux conventions côte à côte pour ne jamais perdre le préfacteur.
+\section{Énergie d'un photon à la longueur d'onde de Planck}
+D'après la relation de Planck--Einstein, un photon de longueur d'onde $\lambda$ transporte une énergie $E=hc/\lambda$. En posant $\lambda=l_{P}$ et en exprimant la constante de Planck à l'aide de la constante de Planck réduite, $h=2\pi\hbar$, on obtient
+\begin{equation}
+E=\frac{hc}{l_{P}}=2\pi\frac{\hbar c}{l_{P}}=2\pi\sqrt{\frac{\hbar c^{5}}{G}}=2\pi E_{P},
+\end{equation}
+où $E_{P}=\sqrt{\hbar c^{5}/G}$ est l'énergie de Planck standard. Le facteur $2\pi$ provient directement de la distinction entre la longueur d'onde ordinaire $\lambda=l_{P}$ et la longueur d'onde réduite $\bar{\lambda}=\lambda/(2\pi)=l_{P}$. Avec les valeurs CODATA 2022~\cite{codata2022} ($h=6.626\,070\,15\times 10^{-34}\,\mathrm{J\cdot s}$, $c=299\,792\,458\,\mathrm{m/s}$ et $l_{P}=1.616\,255(18)\times 10^{-35}\,\mathrm{m}$), on obtient :
+\begin{equation}
+E=\frac{1.986\,445\,86\times 10^{-25}\,\mathrm{J\cdot m}}{1.616\,255(18)\times 10^{-35}\,\mathrm{m}}=1.229\,042(14)\times 10^{10}\,\mathrm{J}.
+\end{equation}
+L'incertitude relative ($1.1\times 10^{-5}$) provient entièrement de l'incertitude expérimentale sur la constante gravitationnelle de Newton $G$. Le tableau~\ref{tab:planck_photon} résume les équivalents physiques pour les deux conventions.
+
+% Équivalents physiques dans les deux conventions de longueur d'onde.
+% Attention à la ligne de la fréquence : 1/t_P pour lambda = l_P, puisque
+% t_P = l_P/c.
+\begin{table}[htbp]
+\centering
+\caption{Équivalents physiques pour un photon à l'échelle de Planck, en comparant $\lambda=l_{P}$ et $\bar{\lambda}=\lambda/(2\pi)=l_{P}$ (avec $t_{P}=l_{P}/c$).}
+\label{tab:planck_photon}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}YY@{}}
+\toprule
+\textbf{Grandeur} & \textbf{Valeur ($\lambda = l_{P}$)} & \textbf{Valeur ($\bar{\lambda} = \lambda/2\pi = l_{P}$)} \\
+\midrule
+Rapport à $E_{P}$ & $2\pi E_{P}$ & $1\,E_{P}$ \\
+Énergie (joules) & $1.229\,042(14)\times 10^{10}\,\mathrm{J}$ ($12.29\,\mathrm{GJ}$) & $1.956\,081(22)\times 10^{9}\,\mathrm{J}$ ($1.96\,\mathrm{GJ}$) \\
+Énergie (électronvolts) & $7.671\,08(9)\times 10^{28}\,\mathrm{eV}$ ($7.67\times 10^{19}\,\mathrm{GeV}$) & $1.220\,890(14)\times 10^{28}\,\mathrm{eV}$ ($1.22\times 10^{19}\,\mathrm{GeV}$) \\
+Fréquence ($\nu = c/\lambda$) & $1.854\,86\times 10^{43}\,\mathrm{Hz}$ ($1/t_{P}$) & $2.952\,10\times 10^{42}\,\mathrm{Hz}$ ($1/(2\pi t_{P})$) \\
+Masse équivalente ($E/c^{2}$) & $1.367\,49(15)\times 10^{-7}\,\mathrm{kg}$ ($\approx 0.137\,\mathrm{mg}$) & $2.176\,434(24)\times 10^{-8}\,\mathrm{kg}$ ($m_{P}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+À l'échelle macroscopique, $12.29\,\mathrm{GJ}$ correspondent à environ $3.41\,\mathrm{MWh}$ d'énergie électrique, ou à l'énergie dégagée par $2.94\,\mathrm{tonnes}$ de TNT ($1\,\mathrm{tonne\ de\ TNT}=4.184\,\mathrm{GJ}$), concentrée dans un seul quantum de lumière.
+
+% L'argument naïf « le photon doit s'effondrer », et pourquoi il échoue
+% pour un photon isolé : l'énergie dépend du référentiel, donc
+% l'effondrement ne peut se discuter qu'une fois l'énergie localisée
+% dans un référentiel de centre de masse.
+\section{Le rayon de Schwarzschild et l'invariance de Lorentz}
+\label{sec:lorentz}
+Une onde plane de longueur d'onde $\lambda=l_{P}$ est complètement délocalisée dans l'espace ; elle n'est pas confinée dans une région de taille $l_{P}$. Localiser un paquet d'ondes photonique dans $\Delta x\sim l_{P}$ exige une largeur spectrale $\Delta k\sim 1/l_{P}$, ce qui implique une dispersion en énergie $\Delta E\sim E$. En associant une masse gravitationnelle effective $m_{\mathrm{eff}}=E/c^{2}$ à un tel paquet d'énergie localisé, on obtient l'estimation heuristique du rayon de Schwarzschild :
+\begin{equation}
+r_{s}=\frac{2G(E/c^{2})}{c^{2}}=\frac{2GE}{c^{4}}=4\pi l_{P}\approx 2.03\times 10^{-34}\,\mathrm{m}.
+\end{equation}
+Naïvement, puisque $r_{s}=4\pi l_{P}>\lambda$, on pourrait conclure qu'un photon unique de longueur d'onde $\lambda=l_{P}$ doit s'effondrer en un micro trou noir.
+
+Cependant, $r_{s}=2GE/c^{4}$ est une estimation statique heuristique valable pour une masse-énergie localisée, et non une formule directement applicable à un photon isolé. \textbf{Un photon isolé ne peut pas former de trou noir, quelle que soit son énergie.} L'énergie d'un photon dépend strictement du référentiel : une transformation de Lorentz le long de sa direction de propagation, avec une vitesse $v\to c$, la décale vers le rouge jusqu'à une énergie arbitrairement faible $E'=E\sqrt{(1-\beta)/(1+\beta)}$, où $\beta=v/c$. De plus, le champ gravitationnel d'une particule sans masse ultra-relativiste est décrit par une géométrie d'onde de choc d'Aichelburg--Sexl~\cite{aichelburg1971} plutôt que par une métrique de Schwarzschild statique. La formation d'un horizon des événements étant un énoncé invariant par difféomorphisme, une onde unique sans masse ne peut pas produire d'horizon dans un référentiel et pas dans un autre.
+
+L'effondrement gravitationnel et les effets de gravité quantique forts n'apparaissent que lorsque l'énergie à l'échelle de Planck est localisée dans un référentiel du centre de masse --- par exemple lors de la collision frontale de deux photons de haute énergie, ou lors d'une interaction de diffusion entre un photon sonde et une particule cible satisfaisant un critère de type conjecture du cerceau (hoop conjecture).
+
+% Dérivation du GUP : microscope de Heisenberg plus rétroaction
+% gravitationnelle, suivant Adler--Santiago. Deux termes en compétition,
+% l'un quantique (décroît avec Delta p), l'autre gravitationnel (croît avec).
+\section{Dérivation du principe d'incertitude généralisé}
+\label{sec:gup_derivation}
+Pour formaliser la manière dont la gravitation limite la résolution spatiale dans un processus de mesure, nous adaptons la classique expérience de pensée du microscope de Heisenberg en y incluant la rétroaction gravitationnelle~\cite{mead1964,adler1999}.
+
+% Le terme quantique ordinaire, gardé sous la forme de
+% Robertson--Schrödinger pour que les préfacteurs restent cohérents avec
+% le commutateur déformé plus loin.
+\subsection{Terme de localisation quantique}
+Pour résoudre la position d'une particule cible avec une précision $\Delta x$ à l'aide d'un photon de longueur d'onde $\lambda$, la diffraction optique exige heuristiquement $\lambda\lesssim \Delta x$, ce qui induit une incertitude en impulsion $\Delta p\sim \hbar/\Delta x$. Pour rester cohérent avec la relation d'incertitude canonique utilisée plus loin, nous prenons la contribution quantique bornée par la limite standard de Robertson--Schr\"odinger pour les états quantiques :
+\begin{equation}
+\Delta x_{\mathrm{QM}}\ge \frac{\hbar}{2\Delta p}.
+\label{eq:qm_term}
+\end{equation}
+En l'absence de gravitation, augmenter arbitrairement $\Delta p$ conduit $\Delta x_{\mathrm{QM}}\to 0$.
+
+% Le terme gravitationnel, de deux manières : une estimation newtonienne
+% par impulsion et la version en relativité générale linéarisée. Les deux
+% donnent Delta x_GR ~ G*Delta p / c^3, et dans les deux la taille
+% d'interaction arbitraire L se simplifie -- cette simplification est le
+% cœur de l'argument, donc elle vaut la peine d'être énoncée à chaque fois.
+\subsection{Terme de rétroaction gravitationnelle (dérivation d'Adler--Santiago)}
+Pour éviter de s'appuyer sur un horizon de trou noir statique pour un photon isolé, Adler et Santiago~\cite{adler1999} évaluent la perturbation gravitationnelle induite pendant l'interaction de mesure photon--cible dans le référentiel au repos de la cible (ou dans le référentiel du centre de masse sonde--cible), à l'aide de deux arguments complémentaires :
+
+\paragraph{1. Estimation par impulsion (heuristique newtonienne).}
+Supposons que l'électron cible se trouve dans une région d'interaction de taille caractéristique $L$, qu'un photon sonde d'énergie $E = pc$ traverse en un temps caractéristique $\Delta t \sim L/c$. En traitant heuristiquement le photon comme porteur d'une masse gravitationnelle effective $m_{\mathrm{eff}} = E/c^{2}$ à une séparation typique $r \sim L$, l'électron subit une accélération gravitationnelle $a \sim G(E/c^{2})/r^{2} \sim GE/(c^{2}L^{2})$. La diffusion électromagnétique se produisant en un lieu et à un instant indéterminés au sein de la région, cette attraction gravitationnelle communique à la cible une vitesse et un déplacement incertains :
+\begin{equation}
+\Delta v_{\mathrm{GR}} \sim a\,\Delta t \sim \frac{GE}{c^{3}L}, \qquad
+\Delta x_{\mathrm{GR}} \sim \Delta v_{\mathrm{GR}}\,\Delta t \sim \left(\frac{GE}{c^{3}L}\right)\!\left(\frac{L}{c}\right) = \frac{GE}{c^{4}}.
+\label{eq:as_newton}
+\end{equation}
+Point crucial : l'échelle d'interaction arbitraire $L$ se simplifie exactement.
+
+\paragraph{2. Relativité générale linéarisée (impulsion de rayonnement causale).}
+La gravitation newtonienne étant une action instantanée à distance, elle s'étend de manière non physique en avant d'un photon se propageant à $c$. Adler et Santiago résolvent ce problème en résolvant les équations d'Einstein linéarisées pour une impulsion cylindrique localisée de rayonnement, de longueur $L$, de rayon $R \sim L$ et d'énergie totale $E$, se déplaçant à $c$ (de sorte que le champ gravitationnel s'annule strictement en avant du front d'onde). À l'intérieur de la région d'interaction, la perturbation métrique est d'ordre $|h_{\mu\nu}| \sim GE/(c^{4}L)$, ce qui produit une incertitude relative sur la distance propre $\Delta x_{\mathrm{GR}}/L \sim |h_{\mu\nu}|$, élimine là encore $L$, et donne $\Delta x_{\mathrm{GR}} \sim GE/c^{4}$ sans invoquer la formation d'un horizon des événements.
+
+En identifiant l'incertitude en impulsion de la cible à l'impulsion transférée par le photon ($\Delta p \sim p = E/c$) et en substituant $l_{P}^{2}=\hbar G/c^{3}$, les deux dérivations donnent
+\begin{equation}
+\Delta x_{\mathrm{GR}} \sim \frac{G\Delta p}{c^{3}} = \frac{l_{P}^{2}}{\hbar}\,\Delta p.
+\label{eq:gr_term}
+\end{equation}
+Comme le notent Adler et Santiago, les deux arguments restent heuristiques (ils reposent sur des perturbations en champ faible et sur une cible non relativiste), et les préfacteurs numériques d'ordre unité dépendent de la géométrie détaillée de la diffusion.
+
+% Addition des deux termes. La convention compte ici : utilisation de la
+% paramétrisation de Kempf--Mangano--Mann, donc beta_0 absorbe le
+% préfacteur d'ordre unité venant de l'estimation de rétroaction. C'est
+% pourquoi le terme d'Adler--Santiago brut correspond à beta_0 = 2 dans
+% cette convention, et non beta_0 = 1 -- à garder en tête quand on compare
+% les bornes entre articles.
+\subsection{Combinaison des deux contributions}
+La diffraction quantique et la distorsion gravitationnelle dégradant toutes deux la résolution en position, l'incertitude totale en position combine les deux termes concurrents. Pour maintenir une cohérence exacte avec la convention du commutateur déformé canonique introduite dans la section~\ref{sec:phenomenology}, nous adoptons la paramétrisation standard de Kempf--Mangano--Mann~\cite{kempf1995}, dans laquelle le paramètre sans dimension $\beta_{0}>0$, dépendant du modèle, absorbe le coefficient d'ordre unité issu de la rétroaction gravitationnelle (de sorte que l'estimation heuristique d'Adler--Santiago $\Delta x_{\mathrm{GR}}\sim l_{P}^{2}\Delta p/\hbar$ correspond à $\beta_{0}=2$, tandis qu'un préfacteur à l'échelle de Schwarzschild $2l_{P}^{2}\Delta p/\hbar$ correspond à $\beta_{0}=4$ dans cette convention) :
+\begin{equation}
+\Delta x \ge \frac{\hbar}{2\Delta p}+\frac{\beta_{0}}{2}\frac{l_{P}^{2}}{\hbar}\Delta p.
+\label{eq:gup}
+\end{equation}
+Poser $\beta_{0}=0$ redonne immédiatement la relation d'incertitude de Heisenberg standard~\cite{mead1964,adler1999}.
+
+% Minimiser la borne du GUP donne Delta x_min = sqrt(beta_0) l_P.
+% L'affirmation « la longueur minimale est la longueur de Planck » est
+% conditionnée à beta_0 ~ O(1), ce qui est une hypothèse, pas un résultat.
+\section{Longueur minimale mesurable}
+Contrairement à la relation de Heisenberg standard, l'équation~\eqref{eq:gup} est bornée inférieurement pour $\beta_{0}>0$. Pour trouver l'incertitude en position minimale accessible $\Delta x_{\min}$, on dérive le membre de droite par rapport à $\Delta p$ et on annule la dérivée :
+\begin{equation}
+\frac{d(\Delta x)}{d(\Delta p)}=-\frac{\hbar}{2(\Delta p)^{2}}+\frac{\beta_{0}}{2}\frac{l_{P}^{2}}{\hbar}=0.
+\end{equation}
+La résolution pour l'incertitude en impulsion critique $\Delta p_{\mathrm{crit}}$ donne :
+\begin{equation}
+\Delta p_{\mathrm{crit}}=\frac{\hbar}{\sqrt{\beta_{0}}\,l_{P}}=\frac{m_{P}c}{\sqrt{\beta_{0}}},
+\label{eq:pcrit}
+\end{equation}
+qui se situe près de l'échelle d'impulsion de Planck $p_{P}=m_{P}c$ si $\beta_{0}\sim\mathcal{O}(1)$. En réinjectant $\Delta p_{\mathrm{crit}}$ dans l'équation~\eqref{eq:gup}, on obtient la longueur minimale mesurable :
+\begin{equation}
+\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}.
+\label{eq:xmin}
+\end{equation}
+Point important : $\Delta x_{\min}\sim l_{P}$ est conditionnel à $\beta_{0}\sim\mathcal{O}(1)$ ; les modèles théoriques comme les bornes expérimentales donnent des contraintes sur $\beta_{0}$ fortement dépendantes des conventions et du système étudié. On remarque aussi que la borne du GUP présente une dualité UV/IR sous $\Delta p \leftrightarrow \Delta p_{\mathrm{crit}}^{2}/\Delta p$, qui envoie les impulsions trans-planckiennes sur des impulsions sous-planckiennes avec la même incertitude spatiale.
+
+Ce résultat admet une interprétation physique claire (illustrée par la figure~\ref{fig:gup_plot}) :
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Régime de basse impulsion ($\Delta p\ll p_{P}$) :} le terme quantique $\hbar/(2\Delta p)$ domine, et l'espace-temps se comporte comme un continuum effectivement lisse.
+    \item \textbf{Régime de Planck ($\Delta p\sim p_{P}$) :} les termes quantique et gravitationnel s'équilibrent, donnant la résolution spatiale la plus fine possible, $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$.
+    \item \textbf{Régime trans-planckien ($\Delta p\gg p_{P}$) :} le terme gravitationnel $\frac{\beta_{0}}{2}(l_{P}^{2}/\hbar)\Delta p$ domine. Injecter davantage d'énergie dans la sonde n'améliore pas la résolution ; cela agrandit au contraire le rayon de l'horizon, de sorte que $\Delta x$ croît linéairement avec $\Delta p$.
+\end{itemize}
+
+% Figure 1 : Delta x(Delta p) en unités de Planck, log-log. Avec
+% x = Delta p/p_P, les courbes sont simplement 0.5/x (Heisenberg),
+% 0.5/x + 0.5x (beta_0 = 1) et 0.5/x + 2x (beta_0 = 4). La zone ombrée
+% sous la courbe beta_0 = 1 est la région interdite ; les marqueurs sont
+% placés aux deux minima.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+    width=0.88\textwidth,
+    height=0.52\textwidth,
+    xlabel={Incertitude en impulsion $\Delta p / p_{P}$},
+    ylabel={Incertitude en position $\Delta x / l_{P}$},
+    xmin=1e-2, xmax=1e2,
+    ymin=2e-2, ymax=1e2,
+    grid=both,
+    major grid style={gray!30},
+    minor grid style={gray!12},
+    legend style={
+        at={(0.5,1.04)},
+        anchor=south,
+        legend columns=1,
+        font=\footnotesize,
+        fill=white,
+        draw=gray!50,
+        cells={anchor=west}
+    },
+    tick label style={font=\small},
+    label style={font=\small}
+]
+
+% Borne de Heisenberg standard (beta_0 = 0) : décroît toujours, pas de minimum.
+\addplot[domain=1e-2:1e2, samples=200, dashed, thick, black!65]
+    {0.5/x};
+\addlegendentry{Heisenberg ($\beta_{0}=0$) : $\Delta x = \hbar/(2\Delta p)$}
+
+% GUP beta_0 = 1 : minimum en (1, 1) en unités de Planck.
+\addplot[name path=gup1, domain=1e-2:1e2, samples=250, very thick, blue!80!black]
+    {0.5/x + 0.5*x};
+\addlegendentry{GUP ($\beta_{0}=1$) : $\Delta x_{\min}=l_{P}$}
+
+% GUP beta_0 = 4 : le minimum se déplace en (0.5, 2), soit Delta x_min = 2 l_P.
+\addplot[domain=1e-2:1e2, samples=250, thick, red!75!black, dashdotted]
+    {0.5/x + 2.0*x};
+\addlegendentry{GUP ($\beta_{0}=4$) : $\Delta x_{\min}=2l_{P}$}
+
+% Ombrer tout ce qui est sous la courbe beta_0 = 1 jusqu'au bas des axes :
+% ces couples (Delta p, Delta x) sont inaccessibles dans ce modèle.
+\path[name path=axisbottom] (axis cs:1e-2,2e-2) -- (axis cs:1e2,2e-2);
+\addplot[blue!10, forget plot] fill between[of=gup1 and axisbottom];
+
+% Marqueurs des minima des deux courbes du GUP.
+\addplot[only marks, mark=*, mark size=2.2pt, blue!80!black, forget plot]
+    coordinates {(1, 1)};
+\addplot[only marks, mark=*, mark size=2.2pt, red!75!black, forget plot]
+    coordinates {(0.5, 2)};
+
+% Lignes de repère en pointillés du minimum beta_0 = 1 vers les axes.
+\draw[dotted, thick, blue!70!black] (axis cs:1e-2,1) -- (axis cs:1,1);
+\draw[dotted, thick, blue!70!black] (axis cs:1,2e-2) -- (axis cs:1,1);
+
+% Annotation du minimum beta_0 = 1, avec une petite flèche vers le marqueur.
+\node[font=\scriptsize, anchor=west, text=blue!80!black] (minlabel) at (axis cs:2.5,0.52)
+    {$(\Delta p_{\mathrm{crit}},\Delta x_{\min})=(p_{P},l_{P})$};
+\draw[->, >=stealth, thin, blue!80!black] (minlabel.west) -- (axis cs:1.12,0.92);
+
+% Étiquettes des régimes : dominé par le quantique à gauche, par la
+% gravitation à droite.
+\node[font=\scriptsize, align=center, text=black!75] at (axis cs:0.10,42)
+    {\textbf{Régime quantique}\\($\Delta x \propto \Delta p^{-1}$)};
+\node[font=\scriptsize, align=center, text=black!75] at (axis cs:5.5,42)
+    {\textbf{Régime gravitationnel}\\($\Delta x \propto \Delta p$)};
+\node[font=\scriptsize, text=blue!65!black] at (axis cs:0.11,0.06)
+    {Région interdite ($\beta_{0}=1$)};
+
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Borne inférieure sur la résolution spatiale $\Delta x(\Delta p)$ en unités de Planck ($l_{P}$, $p_{P}=m_{P}c$), en comparant la relation de Heisenberg standard ($\beta_{0}=0$) au GUP pour $\beta_{0}=1$ et $\beta_{0}=4$. La région ombrée est inaccessible pour $\beta_{0}=1$. On notera la symétrie UV/IR de la courbe du GUP sous $\Delta p \leftrightarrow \Delta p_{\mathrm{crit}}^{2}/\Delta p$.}
+\label{fig:gup_plot}
+\end{figure}
+
+% Courte section de transition : l'idée de longueur minimale n'est pas
+% propre au GUP heuristique, elle apparaît dans plusieurs approches de
+% la gravitation quantique.
+\section{Implications plus larges et perspectives}
+L'existence d'une longueur minimale mesurable proche de $l_{P}$ apparaît dans plusieurs approches indépendantes de la gravité quantique, notamment la théorie des cordes perturbative (où les cordes possèdent une longueur caractéristique finie $l_{s}$), la gravitation quantique à boucles (où l'opérateur d'aire possède un spectre discret universel, et où l'opérateur de volume est discret mais dépendant de la régularisation et du graphe), et la relativité doublement restreinte (DSR).
+
+% Comparaison du GUP heuristique avec les deux grands cadres de
+% gravitation quantique. Les deux motivent une coupure à l'échelle de
+% Planck, mais aucun ne donne exactement le Delta x_min = sqrt(beta_0) l_P
+% naïf, et ce sont les différences qui sont intéressantes.
+\section{Comparaison avec la théorie des cordes et la gravitation quantique à boucles}
+Si la dérivation heuristique du GUP de la section~\ref{sec:gup_derivation} suggère une longueur minimale conditionnelle $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$, deux grands cadres de gravité quantique --- la théorie des cordes (objets étendus traités de manière perturbative, structure non perturbative décrite par les dualités et la théorie M) et la gravitation quantique à boucles (LQG, quantification canonique/covariante indépendante du fond) --- intègrent les limites à l'échelle de Planck de manières fondamentalement différentes.
+
+% Théorie des cordes : le terme linéaire en Delta p vient des cordes qui
+% s'étirent sous l'énergie, mais la coupure est la longueur de corde l_s,
+% pas l_P.
+\subsection{Théorie des cordes : pourquoi elle fonctionne (et où elle diverge)}
+\textbf{Pourquoi elle fonctionne :} en théorie des cordes perturbative, les constituants fondamentaux sont des objets étendus unidimensionnels de longueur caractéristique $l_{s}=\sqrt{\alpha'}$, où $\alpha'$ (écrit ici avec les dimensions d'une $\mathrm{longueur}^{2}$, de sorte que la tension de la corde vaut $T=\hbar c/(2\pi\alpha')$, ce qui se réduit à $T=(2\pi\alpha')^{-1}$ en unités naturelles $\hbar=c=1$) est le paramètre de pente de Regge. Les amplitudes de diffusion à haute énergie et angle fixe étudiées par Gross et Mende~\cite{gross1988} ainsi que par Amati, Ciafaloni et Veneziano~\cite{amati1989} motivent une relation de type GUP (en absorbant les facteurs numériques d'ordre unité dans $c_{s}$) :
+\begin{equation}
+\Delta x \ge \frac{\hbar}{2\Delta p}+c_{s}\,\alpha'\frac{\Delta p}{\hbar}=\frac{\hbar}{2\Delta p}+c_{s}\frac{l_{s}^{2}}{\hbar}\Delta p,
+\label{eq:string_gup}
+\end{equation}
+où $c_{s}\sim\mathcal{O}(1)$ est un coefficient numérique sans dimension. Le second terme provient du fait qu'injecter de l'énergie dans une corde en collision excite des modes vibrationnels plus élevés et étire la corde linéairement avec l'impulsion ($\Delta x\propto \alpha'\Delta p$).
+
+\textbf{Pourquoi elle ne coïncide pas directement avec le GUP simple à la longueur de Planck :}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Longueur de corde contre longueur de Planck :} la coupure fondamentale en théorie des cordes perturbative est $l_{s}$, et non $l_{P}$. En théorie des cordes faiblement couplée en $D=10$ ($g_{s}\ll 1$), la longueur de Planck à 10 dimensions varie paramétriquement comme $l_{P,10}\sim g_{s}^{1/4}l_{s}$ (à des facteurs d'ordre unité dépendant des conventions près), de sorte que $l_{s}\sim l_{P,10}/g_{s}^{1/4}>l_{P,10}$. Les effets de corde se manifestent donc avant qu'une sonde n'atteigne $\lambda=l_{P,10}$.
+    \item \textbf{T-dualité sur les cercles compacts :} pour une dimension spatiale compactifiée sur un cercle de rayon $R$, la T-dualité envoie $R\to l_{s}^{2}/R$, identifiant les rayons de cercle sous-cordiques aux rayons plus grands. Cette dualité est propre aux géométries compactifiées et n'implique pas que des distances arbitraires inférieures à $l_{s}$ soient en général équivalentes à des distances plus grandes.
+    \item \textbf{Sondes sous-cordiques (D0-branes) :} dans les régimes non perturbatifs impliquant des D0-branes lourdes et lentes (branes de Dirichlet de dimension 0) et la théorie matricielle, la dynamique de diffusion sonde des échelles descendant jusqu'à la longueur de Planck à 11 dimensions $l_{P,11}\sim g_{s}^{1/3}l_{s}<l_{s}$. Il s'agit toutefois d'un régime de diffusion/théorie matricielle plutôt que d'une résolution spatiale ordinaire à la règle.
+\end{itemize}
+
+% LQG : spectre d'aire discret et gap d'aire. Attention à ne pas vendre
+% cela comme un opérateur de longueur minimale, ce n'en est pas un, du
+% moins pas au sens invariant de jauge évident.
+\subsection{Gravitation quantique à boucles : pourquoi elle fonctionne (et où elle diverge)}
+\textbf{Pourquoi elle fonctionne :} la gravitation quantique à boucles (LQG) adopte une approche indépendante du fond, en quantifiant directement la relativité générale sans supposer de métrique d'espace-temps fixe. Plutôt que de modifier le commutateur de Heisenberg de manière \textit{ad hoc}, la LQG prédit que les observables géométriques --- au premier rang desquelles l'opérateur d'aire $\hat{A}$ (Ashtekar--Lewandowski~\cite{ashtekar1997}) --- possèdent des spectres discrets. Pour une surface percée par des arêtes de réseau de spin portant des étiquettes de spin $j_{i}\in\{1/2,1,3/2,\dots\}$, les valeurs propres de $\hat{A}$ sont :
+\begin{equation}
+A=8\pi\gamma l_{P}^{2}\sum_{i}\sqrt{j_{i}(j_{i}+1)},
+\label{eq:lqg_area}
+\end{equation}
+où $\gamma$ est le paramètre de Barbero--Immirzi (souvent cité à $\gamma\approx 0.2375$ d'après l'appariement avec l'entropie des trous noirs). Le plus petit quantum d'aire non nul (le « gap d'aire ») vaut :
+\begin{equation}
+A_{\min}=4\sqrt{3}\,\pi\gamma l_{P}^{2},\qquad \sqrt{A_{\min}}\approx 2.27\,l_{P}\quad (\gamma\approx 0.2375).
+\label{eq:area_gap}
+\end{equation}
+Si l'opérateur de volume présente lui aussi un spectre discret, son spectre détaillé et l'existence d'un éventuel gap minimal non nul dépendent de la valence du graphe et du schéma de régularisation, ce qui le rend moins universel que le gap d'aire. Par ailleurs, la quantification polymère --- utilisée dans les modèles à symétrie réduite comme la cosmologie quantique à boucles (LQC) --- introduit une échelle de discrétisation minimale qui borne naturellement la courbure et peut engendrer des modifications de type GUP des relations d'incertitude.
+
+\textbf{Pourquoi elle ne coïncide pas directement avec le GUP simple à la longueur de Planck :}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Gap d'aire $\neq$ opérateur de longueur minimale :} un gap d'aire discret n'implique pas directement l'existence d'un opérateur de longueur universel et invariant de jauge, de minimum $l_{P}$. Définir des opérateurs de longueur en LQG est délicat et dépend de la régularisation ; le $\Delta x_{\min}$ unidimensionnel naïf du GUP ne correspond pas bijectivement à une valeur propre de réseau de spin.
+    \item \textbf{Pas de déformation naïve de $[x,p]$ ni de référentiel privilégié :} le GUP heuristique en $\beta_{0}p^{2}$ est typiquement formulé comme une modification non relativiste du commutateur canonique, ce qui risque de briser l'invariance de Lorentz locale si on l'applique naïvement à des photons de $\lambda\sim l_{P}$. Bien que les réseaux de spin canoniques $SU(2)$ apparaissent après fixation de la jauge temporelle sur une tranche spatiale, la LQG réconcilie les spectres géométriques discrets avec l'invariance de Lorentz locale au niveau quantique (via des opérateurs géométriques boostés qui ne commutent pas et dont les valeurs moyennes se transforment continûment~\cite{rovelli2003}) et restaure une covariance de Lorentz manifeste via des plongements $SL(2,\mathbb{C})$ dans les formulations covariantes en mousses de spin.
+    \item \textbf{Limite du continu et dispersion des photons :} l'énergie d'un photon unique dépendant du référentiel, la LQG ne prédit pas qu'un photon isolé de $\lambda=l_{P}$ s'effondre automatiquement en trou noir. Certains modèles effectifs inspirés de la LQG étudient des relations de dispersion photonique violant l'invariance de Lorentz (LIV) ($E^{2}=p^{2}c^{2}+\xi p^{3}c/m_{P}$), bien que les observations de sursauts gamma (par exemple celles de GRB~090510 par Fermi-LAT~\cite{abdo2009}) contraignent fortement les modifications linéaires en $\mathcal{O}(E/E_{P})$.
+\end{itemize}
+
+% Résumé côte à côte des trois approches. Ce tableau est la version
+% de référence rapide des deux sous-sections ci-dessus.
+\begin{table}[htbp]
+\centering
+\caption{Comparaison du GUP heuristique, de la théorie des cordes et de la gravitation quantique à boucles concernant la longueur minimale mesurable et les photons à l'échelle de Planck.}
+\label{tab:qg_comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}YYY@{}}
+\toprule
+\textbf{Caractéristique} & \textbf{GUP heuristique} & \textbf{Théorie des cordes} & \textbf{Gravitation quantique à boucles} \\
+\midrule
+Échelle de coupure fondamentale & $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$ & Longueur de corde $l_{s}=\sqrt{\alpha'}$ ($\gtrsim l_{P,10}$ à faible couplage) & Gap d'aire $A_{\min}=4\sqrt{3}\,\pi\gamma l_{P}^{2}$ \\
+\addlinespace[4pt]
+Origine de la longueur minimale & Formation d'horizon ($r_{s}\sim 2GE/c^{4}$) + diffraction quantique & Cordes 1D étendues qui s'étirent avec l'énergie ($\Delta x\propto \alpha'\Delta p$) & Spectres discrets des opérateurs géométriques sur les réseaux de spin \\
+\addlinespace[4pt]
+Accord avec l'éq.~\eqref{eq:gup} & Exact par construction & Reproduit le terme en $\Delta p$ dans la diffusion de cordes à haute énergie & Accord qualitatif via la quantification polymère ; pas de déformation naïve de $[x,p]$ \\
+\addlinespace[4pt]
+Invariance de Lorentz & Souvent brisée dans la forme 3D naïve ; préservée en DSR & Préservée (aux dualités de l'espace cible près) & Réconciliée au niveau quantique ; préservée dans les mousses de spin covariantes $SL(2,\mathbb{C})$ \\
+\addlinespace[4pt]
+Réserve / désaccord principal & Ignore la dépendance au référentiel de l'énergie $E$ d'un photon unique & Les D0-branes peuvent sonder sous $l_{s}$, jusqu'à $l_{P,11}$ & Opérateur de longueur délicat ; dispersion LIV linéaire fortement contrainte \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Phénoménologie : le GUP comme commutateur déformé, et ce que les
+% expériences disent réellement sur beta_0. Les bornes sont passées en
+% revue ici, pas dérivées et les bornes macroscopiques viennent avec
+% la réserve des corps composites ci-dessous, là où se joue l'essentiel
+% de la subtilité d'interprétation.
+\section{Signatures phénoménologiques}
+\label{sec:phenomenology}
+D'un point de vue phénoménologique, la convention du GUP de l'équation~\eqref{eq:gup} découle de la relation de commutation canonique déformée~\cite{kempf1995} :
+\begin{equation}
+[x,p]=i\hbar\left(1+\beta_{0}\frac{l_{P}^{2}}{\hbar^{2}}p^{2}\right).
+\label{eq:deformed_commutator}
+\end{equation}
+En appliquant la relation d'incertitude de Robertson $\Delta x\,\Delta p\ge \frac{1}{2}|\langle[x,p]\rangle|$, on obtient
+\begin{equation}
+\Delta x\,\Delta p \ge \frac{\hbar}{2}\left(1+\beta_{0}\frac{l_{P}^{2}}{\hbar^{2}}\langle p^{2}\rangle\right) \ge \frac{\hbar}{2}\left(1+\beta_{0}\frac{l_{P}^{2}}{\hbar^{2}}(\Delta p)^{2}\right),
+\end{equation}
+où l'on a utilisé $\langle p^{2}\rangle = (\Delta p)^{2} + \langle p\rangle^{2} \ge (\Delta p)^{2}$ (avec égalité pour les états tels que $\langle p\rangle = 0$), ce qui redonne directement l'équation~\eqref{eq:gup}.
+
+Cette déformation modifie la densité d'états dans l'espace des phases à haute énergie et introduit de minuscules décalages, en principe testables, dans les spectres atomiques de haute précision et les oscillateurs optomécaniques. En thermodynamique des trous noirs, elle peut modifier le profil de température de Hawking à l'échelle de Planck et, dans certains modèles heuristiques, suggère la possibilité d'un résidu de masse de Planck --- bien que ce résultat ne soit pas robuste et dépende sensiblement de la convention choisie pour $\beta_{0}$, du modèle d'évaporation et du traitement de la rétroaction gravitationnelle.
+
+% Bornes expérimentales sur beta_0. Les systèmes microscopiques
+% (e- unique) donnent des bornes propres mais faibles ; les
+% résonateurs macroscopiques semblent bien plus contraignants, mais
+% seulement si l'on suppose que le GUP agit directement sur la coordonnée
+% du centre de masse, voir la discussion du ballon de football après le
+% tableau avant de citer le chiffre du quartz.
+\subsection{Bornes expérimentales quantitatives sur $\beta_{0}$ et réserve des corps composites}
+Puisque $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$, contraindre $\beta_{0}$ revient à placer une borne supérieure sur une hypothétique échelle de longueur minimale. Un repère naturel est l'échelle électrofaible ($E_{\mathrm{EW}}\sim 10^{2}\,\mathrm{GeV}$), pour laquelle $(E_{P}/E_{\mathrm{EW}})^{2}\sim 10^{34}$ ; toute contrainte $\beta_{0}\lesssim 10^{34}$ sonde donc des échelles de longueur minimale inférieures à l'échelle électrofaible, tout en restant de nombreux ordres de grandeur au-dessus de l'attente naturelle de la gravité quantique, $\beta_{0}\sim\mathcal{O}(1)$. Le tableau~\ref{tab:beta0_bounds} résume des bornes supérieures représentatives, pour des expériences microscopiques comme macroscopiques.
+
+\begin{table}[htbp]
+\centering
+\caption{Bornes supérieures expérimentales représentatives sur le paramètre sans dimension $\beta_{0}$ du GUP (citées à des facteurs d'ordre unité dépendant des conventions près, selon les paramétrisations du GUP) et longueur minimale correspondante $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$, dans l'interprétation directe en coordonnée du centre de masse pour les oscillateurs macroscopiques.}
+\label{tab:beta0_bounds}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{2.0cm}L{2.4cm}Y@{}}
+\toprule
+\textbf{Système expérimental} & \textbf{Borne sur $\beta_{0}$} & \textbf{$\Delta x_{\min}$ impliqué} & \textbf{Régime et réserve principale} \\
+\midrule
+Niveaux de Landau~\cite{das2008} & $< 10^{50}$ & $< 1.6\times 10^{-10}\,\mathrm{m}$ & Électron unique (microscopique) ; borne faible, pas d'ambiguïté de corps composite \\
+\addlinespace[3pt]
+Déplacement de Lamb de l'hydrogène~\cite{das2008,ali2011} & $< 10^{36}$ & $< 1.6\times 10^{-17}\,\mathrm{m}$ & Spectroscopie atomique à un électron ; repère perturbatif propre \\
+\addlinespace[3pt]
+Microscope à effet tunnel (STM)~\cite{das2008} & $< 10^{21}$ & $< 5.1\times 10^{-25}\,\mathrm{m}$ & Effet tunnel à un électron ; sensible à la modélisation de la barrière \\
+\addlinespace[3pt]
+Barre résonante AURIGA~\cite{marin2013} & $< 10^{33}$ & $< 5.1\times 10^{-19}\,\mathrm{m}$ & Barre macroscopique ($\sim 10^{3}\,\mathrm{kg}$) ; premier test mécanique sous le repère électrofaible (hypothèse centre de masse) \\
+\addlinespace[3pt]
+Résonateur acoustique à quartz~\cite{bushev2019} & $< 4\times 10^{4}$ & $< 3.2\times 10^{-33}\,\mathrm{m}$ & Oscillateur BAW macroscopique ; contraignant seulement sous GUP direct sur le centre de masse (affaibli d'un facteur $N^{2}$ au niveau des constituants) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Le problème des corps composites / du ballon de football : si la
+% déformation agit sur chaque constituant plutôt que sur le centre de
+% masse, le beta_0 effectif est supprimé en 1/N^2 et les bornes
+% macroscopiques s'affaiblissent énormément. C'est un modèle illustratif
+% de corps rigide, pas un théorème.
+Une subtilité théorique décisive régit l'interprétation des bornes macroscopiques --- souvent appelée \emph{problème des corps composites} ou \emph{problème du ballon de football} (soccer-ball problem)~\cite{bosso2023}. À titre de modèle illustratif standard (et non de théorème général), supposons qu'un oscillateur macroscopique rigide soit constitué de $N$ constituants élémentaires identiques, de coordonnées $x_{i}$ et d'impulsions $p_{i}$, obéissant chacun à $[x_{i},p_{j}]=i\hbar\,\delta_{ij}\bigl(1+\beta_{0}(l_{P}^{2}/\hbar^{2})p_{i}^{2}\bigr)$. En définissant la coordonnée du centre de masse $X=\frac{1}{N}\sum_{i=1}^{N}x_{i}$ et l'impulsion totale $P=\sum_{j=1}^{N}p_{j}$, et en supposant un mouvement rigide dans lequel chaque constituant identique porte une impulsion $p_{i}\approx P/N$ (en négligeant les fluctuations relatives internes), ce modèle simplifié donne un commutateur effectif pour le centre de masse :
+\begin{equation}
+[X,P] = \frac{1}{N}\sum_{i=1}^{N}[x_{i},p_{i}]
+\approx i\hbar\left(1 + \frac{\beta_{0}}{N^{2}}\frac{l_{P}^{2}}{\hbar^{2}}P^{2}\right)
+\equiv i\hbar\left(1 + \beta_{0,\mathrm{eff}}\frac{l_{P}^{2}}{\hbar^{2}}P^{2}\right),
+\qquad \beta_{0,\mathrm{eff}} = \frac{\beta_{0}}{N^{2}}.
+\label{eq:soccer_ball}
+\end{equation}
+Par conséquent, si les résonateurs macroscopiques atteignent une sensibilité remarquable à $\beta_{0,\mathrm{eff}}$ (jusqu'à $\beta_{0,\mathrm{eff}}<4\times 10^{4}$ pour les résonateurs à ondes acoustiques de volume en quartz~\cite{bushev2019}), traduire cette limite en borne fondamentale sur une particule unique multiplie la borne supérieure par $N^{2}$ (avec $N\gtrsim 10^{20}$), ce qui la rend bien plus faible que les contraintes microscopiques directes comme la spectroscopie atomique ou l'effet tunnel électronique. Déterminer si les déformations à l'échelle de Planck s'appliquent universellement aux coordonnées du centre de masse ou strictement aux quanta élémentaires reste une question phénoménologique ouverte~\cite{bosso2023}.
+
+% Ponts spéculatifs entre LQG et théorie des cordes. WIP
+\section{Relier la gravitation quantique à boucles et la théorie des cordes}
+Bien que la théorie des cordes et la gravitation quantique à boucles (LQG) partent d'hypothèses fondatrices très différentes, la convergence vers des coupures finies à l'échelle de Planck motive plusieurs directions de recherche spéculatives pour relier les deux cadres :
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Comparaison phénoménologique via le GUP :} les deux cadres motivent des modifications à haute énergie de la relation d'incertitude canonique. Comparer le paramètre sans dimension effectif $\beta_{0}$ entre les limites de basse énergie fournit un repère phénoménologique utile, bien qu'aucun dictionnaire établi ne relie entre eux $\beta_{0}$, la pente de Regge $\alpha'$ et le paramètre de Barbero--Immirzi $\gamma$.
+    \item \textbf{Holographie et entropie d'intrication :} l'entropie des trous noirs fournit un point de contact quantitatif crucial : la théorie des cordes (via le comptage de micro-états de configurations extrémales et quasi extrémales de D-branes supersymétriques, qui reproduit exactement le préfacteur $1/4$ sans ajuster de paramètre libre) comme la LQG (via le comptage des perforations de réseaux de spin sur la frontière, qui reproduit la loi d'aire et fixe $\gamma$ de manière à retrouver le facteur $1/4$) retrouvent la relation de Bekenstein--Hawking $S = k_{B} A/(4l_{P}^{2})$ (ou $S=A/(4l_{P}^{2})$ en unités où $k_{B}=1$). En holographie AdS/CFT, la formule de Ryu--Takayanagi~\cite{ryu2006} relie rigoureusement l'entropie d'intrication de la frontière aux surfaces minimales dans le bulk ; construire un analogue précis et tout aussi bien établi en LQG et en mousses de spin reste un programme de recherche actif.
+    \item \textbf{Espace-temps émergent :} en LQG, l'espace-temps continu est censé émerger du grainage grossier des réseaux de spin ; en théorie des cordes, les dualités relient des régimes géométriques distincts. Voir le GUP comme une signature macroscopique effective de quanta géométriques discrets et de mélange UV/IR cordique fournit un langage conceptuel commun, bien qu'une théorie unifiée complète reste hors de portée.
+\end{itemize}
+
+% Ou cela touche à l'information quantique : codes holographiques,
+% simulation de la physique à l'échelle de Planck plutôt que sondage
+% direct, et limites fondamentales classiques du calcul.
+\section{Liens et applications en informatique quantique}
+La physique de la résolution à l'échelle de Planck, des longueurs minimales et des bornes d'entropie holographiques croise la science de l'information quantique et l'informatique quantique modernes de plusieurs manières :
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Correction d'erreurs quantiques (QEC) et codes holographiques :} dans les modèles holographiques de gravité quantique, la géométrie de l'espace-temps dans le bulk se comporte comme un code correcteur d'erreurs quantiques (par exemple les codes HaPPY construits à partir de réseaux de tenseurs~\cite{pastawski2015}). Les opérateurs locaux du bulk sont encodés de manière redondante dans les qubits de la frontière, ce qui protège l'information contre les effacements locaux.
+    \item \textbf{Simulation quantique de la gravité quantique :} sonder directement $\lambda=l_{P}$ dans un accélérateur de particules est très au-delà des limites d'ingénierie prévisibles. Les qubits supraconducteurs, les ions piégés et les réseaux d'atomes neutres peuvent être programmés pour simuler en laboratoire la dynamique discrète des réseaux de spin, les hamiltoniens quantifiés de manière polymère et les commutateurs déformés par le GUP $[x,p]=i\hbar(1+\beta_{0}p^{2}/p_{P}^{2})$.
+    \item \textbf{Limites physiques fondamentales du calcul :} différentes bornes physiques régissent les taux de stockage et de traitement de l'information : la borne de Bekenstein~\cite{bekenstein1981} limite l'entropie maximale (l'information) stockable dans une région finie d'énergie donnée ; le théorème de Margolus--Levitin~\cite{margolus1998} borne la vitesse maximale d'évolution entre états quantiques orthogonaux à énergie moyenne donnée ; et la limite de Bremermann~\cite{bremermann1962} borne le taux de calcul maximal par unité de masse-énergie. Avec les limites liées à l'effondrement gravitationnel, ces bornes font écho au plafond physique illustré par le photon à l'échelle de Planck.
+    \item \textbf{Les réseaux de tenseurs comme outil unificateur :} les réseaux de spin de la LQG comme les modèles holographiques AdS/CFT sont mathématiquement représentés par des réseaux de tenseurs, le même cadre utilisé pour simuler classiquement des circuits quantiques à plusieurs corps et optimiser la synthèse de circuits quantiques.
+\end{itemize}
+
+% Conclusion : rappel de l'énergie, la réserve d'invariance de Lorentz et
+% la longueur minimale conditionnelle. Aucune nouvelle affirmation ici.
+\section{Conclusion}
+Un photon dont la longueur d'onde est égale à la longueur de Planck transporte une énergie $E=2\pi E_{P}\approx 12.29\,\mathrm{GJ}$, ce qui illustre le seuil énergétique extrême du régime quantique-gravitationnel. Bien que l'invariance de Lorentz protège un photon isolé unique contre l'effondrement en trou noir, tenter de localiser une énergie à l'échelle de Planck dans un référentiel du centre de masse déclenche une rétroaction gravitationnelle. En fusionnant le principe d'incertitude de Heisenberg avec l'estimation de rétroaction gravitationnelle d'Adler--Santiago, on obtient le principe d'incertitude généralisé, qui remplace $\Delta x\to 0$ par une longueur minimale mesurable conditionnelle $\Delta x_{\min}=\sqrt{\beta_{0}}\,l_{P}$. Au-delà de cette échelle, ajouter de l'énergie cesse de résoudre des structures plus fines et sonde à la place la physique des horizons d'espace-temps eux-mêmes.
+
+% Références, dans l'ordre de première citation. thebibliography écrit
+% à la main plutôt que BibTeX, pour garder la note autonome en un seul fichier.
+\begin{thebibliography}{99}
+
+\bibitem{codata2022}
+P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor, and E.~Tiesinga,
+``CODATA recommended values of the fundamental physical constants: 2022,''
+\textit{Rev. Mod. Phys.} \textbf{97}, 025002 (2025).
+
+\bibitem{aichelburg1971}
+P.~C.~Aichelburg and R.~U.~Sexl,
+``On the gravitational field of a massless particle,''
+\textit{Gen. Rel. Grav.} \textbf{2}, 303--312 (1971).
+
+\bibitem{mead1964}
+C.~A.~Mead,
+``Possible Connection Between Gravitation and Fundamental Length,''
+\textit{Phys. Rev.} \textbf{135}, B849 (1964).
+
+\bibitem{adler1999}
+R.~J.~Adler and D.~I.~Santiago,
+``On Gravity and the Uncertainty Principle,''
+\textit{Mod. Phys. Lett. A} \textbf{14}, 1371 (1999).
+
+\bibitem{kempf1995}
+A.~Kempf, G.~Mangano, and R.~B.~Mann,
+``Hilbert Space Representation of the Minimal Length Uncertainty Relation,''
+\textit{Phys. Rev. D} \textbf{52}, 1108 (1995).
+
+\bibitem{gross1988}
+D.~J.~Gross and P.~F.~Mende,
+``String Theory Beyond the Planck Scale,''
+\textit{Nucl. Phys. B} \textbf{303}, 407 (1988).
+
+\bibitem{amati1989}
+D.~Amati, M.~Ciafaloni, and G.~Veneziano,
+``Can spacetime be probed below the string size?,''
+\textit{Phys. Lett. B} \textbf{216}, 41--47 (1989).
+
+\bibitem{ashtekar1997}
+A.~Ashtekar and J.~Lewandowski,
+``Quantum Theory of Geometry: I. Area Operators,''
+\textit{Class. Quant. Grav.} \textbf{14}, A55 (1997).
+
+\bibitem{rovelli2003}
+C.~Rovelli and S.~Speziale,
+``Reconcile Planck-scale discreteness and the Lorentz-Fitzgerald contraction,''
+\textit{Phys. Rev. D} \textbf{67}, 064019 (2003).
+
+\bibitem{abdo2009}
+A.~A.~Abdo \textit{et al.} (Fermi-LAT Collaboration),
+``A limit on the variation of the speed of light arising from quantum gravity effects,''
+\textit{Nature} \textbf{462}, 331--334 (2009).
+
+\bibitem{ryu2006}
+S.~Ryu and T.~Takayanagi,
+``Holographic Derivation of Entanglement Entropy from AdS/CFT,''
+\textit{Phys. Rev. Lett.} \textbf{96}, 181602 (2006).
+
+\bibitem{pastawski2015}
+F.~Pastawski, B.~Yoshida, D.~Harlow, and J.~Preskill,
+``Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence,''
+\textit{JHEP} \textbf{06}, 149 (2015).
+
+\bibitem{bekenstein1981}
+J.~D.~Bekenstein,
+``Universal upper bound on the entropy-to-energy ratio for bounded systems,''
+\textit{Phys. Rev. D} \textbf{23}, 287 (1981).
+
+\bibitem{margolus1998}
+N.~Margolus and L.~B.~Levitin,
+``The maximum speed of dynamical evolution,''
+\textit{Physica D} \textbf{120}, 188--195 (1998).
+
+\bibitem{bremermann1962}
+H.~J.~Bremermann,
+``Optimization through evolution and recombination,''
+in \textit{Self-Organizing Systems 1962}, edited by M.~C.~Yovits, G.~T.~Jacobi, and G.~D.~Goldstein
+(Spartan Books, Washington, D.C., 1962), pp.~93--106.
+
+\bibitem{das2008}
+S.~Das and E.~C.~Vagenas,
+``Universality of Quantum Gravity Corrections,''
+\textit{Phys. Rev. Lett.} \textbf{101}, 221301 (2008).
+
+\bibitem{ali2011}
+A.~F.~Ali, S.~Das, and E.~C.~Vagenas,
+``A proposal for testing quantum gravity in the lab,''
+\textit{Phys. Rev. D} \textbf{84}, 044013 (2011).
+
+\bibitem{marin2013}
+F.~Marin \textit{et al.},
+``Gravitational bar detectors set limits to Planck-scale physics on macroscopic variables,''
+\textit{Nature Physics} \textbf{9}, 71--73 (2013).
+
+\bibitem{bushev2019}
+P.~A.~Bushev, J.~Bourhill, M.~Goryachev, N.~Kukharchyk, E.~Ivanov, S.~Galliou, M.~E.~Tobar, and S.~Danilishin,
+``Testing the generalized uncertainty principle with macroscopic mechanical oscillators and pendulums,''
+\textit{Phys. Rev. D} \textbf{100}, 066020 (2019).
+
+\bibitem{bosso2023}
+P.~Bosso, G.~G.~Luciano, L.~Petruzziello, and F.~Wagner,
+``30 years in: Quo vadis generalized uncertainty principle?,''
+\textit{Class. Quant. Grav.} \textbf{40}, 195014 (2023).
+
+\end{thebibliography}
+
+\end{document}
