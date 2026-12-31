@@ -32,11 +32,12 @@ Probing spacetime down to the Planck length $l_P = \sqrt{\hbar G/c^3}$ requires 
 
 ```text
 .
-├── planck_scale_photon_energy_en.tex   # English source
-├── planck_scale_photon_energy_en.pdf   # English PDF
-├── planck_scale_photon_energy_fr.tex   # French source
-├── planck_scale_photon_energy_fr.pdf   # French PDF
-├── LICENSE                             # CC BY 4.0
+├── paper-en.tex   # English source
+├── paper-en.pdf   # English PDF
+├── paper-fr.tex   # French source
+├── paper-fr.pdf   # French PDF
+├── LICENSE        # CC BY 4.0
+├── AUTHORS
 └── README.md
 ```
 
