@@ -50,11 +50,11 @@ The English and French versions are the same note: equations, numbers, citations
 Both sources compile with **pdfLaTeX** (the Overleaf default). Run it twice so the cross-references and citations settle:
 
 ```bash
-pdflatex planck_scale_photon_energy_en.tex
-pdflatex planck_scale_photon_energy_en.tex
+pdflatex paper-en.tex
+pdflatex paper-en.tex
 
-pdflatex planck_scale_photon_energy_fr.tex
-pdflatex planck_scale_photon_energy_fr.tex
+pdflatex paper-fr.tex
+pdflatex paper-fr.tex
 ```
 
 Packages used: `geometry`, `inputenc`/`fontenc`, `lmodern`, `babel`, `amsmath`, `amssymb`, `booktabs`, `tabularx`, `array`, `enumitem`, `pgfplots` (with `fillbetween`, for the GUP figure), and `hyperref`. All standard, nothing exotic to install.
