@@ -83,5 +83,5 @@ This work is licensed under [Creative Commons Attribution 4.0 International (CC 
 
 ## Author
 
-Mathis Nguyen Mory — [@byfrxst](https://github.com/byfrxst)
+Mathis Nguyen — [@byfrxst](https://github.com/byfrxst)
 
